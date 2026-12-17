@@ -1,0 +1,44 @@
+---
+import "../styles/app.css";
+
+const tracks = [
+  {
+    title: "bible right / lecture left / mozart",
+    note: "2x speed, panned — wear headphones",
+    src: "/study/bible-right-lecture-left-mozart-2x-panning.mp3",
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎧</text></svg>" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>study | Kai Goodall</title>
+    <link rel="preload" href="/fonts/BerkeleyMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+
+  <div class="flex min-h-screen p-8 max-w-4xl m-auto">
+    <div class="my-auto w-full">
+      <a href="/" class="font-mono text-sm text-black/50 hover:text-black transition-colors">&lt;- kai goodall</a>
+      <p class="font-bold text-2xl font-mono mt-2">study</p>
+
+      <div class="mt-6 space-y-6">
+        {
+          tracks.map((t) => (
+            <div>
+              <div class="grid md:flex md:justify-between">
+                <p class="font-mono font-bold">{t.title}</p>
+                <a href={t.src} download class="font-mono text-black/50 hover:text-black transition-colors">[download]</a>
+              </div>
+              <p class="font-mono text-sm text-black/60 mt-0.5">{t.note}</p>
+              <audio class="w-full mt-2" controls preload="metadata" src={t.src}></audio>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</html>
